@@ -68,6 +68,10 @@ function initSocket() {
     });
 }
 
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[ch]));
+}
+
 function renderResults(results) {
     const container = document.getElementById('resultsContainer');
     if (!container) return;
@@ -93,8 +97,8 @@ function renderResults(results) {
         card.innerHTML = `
             <span class="severity-badge ${severity}">${severity}</span>
             <div class="port-info">Port ${port}</div>
-            <div class="service-name">${service} Service Detected</div>
-            <div class="banner-text">${banner || "No banner response"}</div>
+            <div class="service-name">${escapeHtml(service)} Service Detected</div>
+            <div class="banner-text">${escapeHtml(banner || "No banner response")}</div>
             <div class="remediation">
                 <span class="remediation-label">Remediation Guide</span>
                 ${threat}
